@@ -1,0 +1,65 @@
+---
+title: "Übung 3"
+format: html
+editor: visual
+---
+
+```{r}
+library(palmerpenguins)
+library(dplyr)
+
+mean_mass_by <- function(data, species) {
+  data |>
+    group_by({{ species }}) |>
+    summarise(mean_mass = mean(body_mass_g, na.rm = TRUE))
+}
+
+mean_mass_by(penguins, species)
+```
+
+```{r}
+library(palmerpenguins)
+library(dplyr)
+ 
+summarise_species <- function(data) {
+  data |>
+    group_by(species) |>
+    summarise(mean_mass = mean_body_mass(body_mass_g))
+}
+ 
+mean_body_mass <- function(x) {
+  mean(x, na.rm = TRUE)   
+}
+ 
+summarise_species(penguins)
+
+rlang::last_trace()
+```
+
+```{r}
+rlang::last_trace()
+```
+
+```{r}
+my_factorial <- function(n) {
+  browser()
+  if (n == 1) return(1)
+  n * my_factorial(n - 1)
+}
+}
+
+my_factorial(5)   # returns 120 — correct
+
+```
+
+```{r}
+standardise <- function(x) {
+  (x - mean(x)) / sd(x)
+}
+
+#standardise(c(1, 2, 3, 4, 5))   # fine
+
+debugonce(standardise)
+standardise(c(1, 2, NA, 4, 5))  # returns all NAs — why?
+
+```
